@@ -151,6 +151,4 @@ The baseline comparison is complete. Next steps are to investigate high-error ZI
 
 ## AI assistance and references
 
-AI assisted with code drafting, explanations, debugging and documentation. Generated outputs were run and checked during development; team members remain responsible for understanding submitted work and accurately describing their contributions.
-
-The structure follows the instructor's [Diabetes Regression examples](https://github.com/xqu/csci6201-f26-examples/tree/main/diabetes_regression), adapted to rental data. The August-unchanged baseline is an additional comparison for this project.
+AI assisted with helping me to select the functions and libraries I need, debugging and documentation; team members remain responsible for understanding submitted work and accurately describing their contributions.

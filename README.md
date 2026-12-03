@@ -9,7 +9,7 @@ A Python project analyzing rental prices in the Washington, D.C. metropolitan ar
 | Student name | GitHub username | Contribution |
 | --- | --- | --- |
 | Lintao Mei | @Randolph-mei | Set up the repository and Python environment, ran the data exploration, created the plots, trained and evaluated the decision tree, and prepared the documentation with AI guidance. |
-| Admuthe, Harshvardhan | | Helped choose the project direction, took part in discussions, analyzed the plots, checked the code, and tested the model. |
+| Admuthe, Harshvardhan |@Harshvardhan Admuthe | Helped choose the project direction, took part in discussions, analyzed the plots, checked the code, and tested the model. |
 
 ## About This Project
 

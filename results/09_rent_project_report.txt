@@ -1,0 +1,17 @@
+DMV Rental Market Analysis: Progress Report
+Research question: How well does August rent predict September rent for held-out DMV ZIP codes?
+Dataset: Zillow Observed Rent Index (ZORI), Washington metro ZIP codes in DC, VA and MD.
+Step 8 setup: August 2026 rent as input; September 2026 rent as target.
+Model: Linear Regression; 80/20 split across ZIP codes; random_state=42.
+Held-out test examples: 34
+Mean absolute error (MAE): $16.52
+R-squared: 0.997
+Largest absolute error: $74.80 (ZIP 20155)
+For that ZIP: actual $3007.00; predicted $2932.20.
+Evidence: results/08_rent_predictions.csv and figures/08_rent_residuals.png
+Interpretation: MAE is the average absolute error across all test ZIP codes.
+A positive residual (actual minus predicted) means the model predicted too low; a negative residual means too high.
+Limitations: one random ZIP split and one pair of months. This does not test forecasts for later months.
+Adjacent months can have similar rents. A high R-squared alone does not prove the model beats a no-change prediction.
+Next steps: inspect high-error ZIP codes, compare with using August rent unchanged, and test later months.
+ZORI represents typical ZIP-level rents, not individual apartment listings or availability.

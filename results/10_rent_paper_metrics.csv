@@ -1,0 +1,4 @@
+model,train_samples,test_samples,test_MAE,test_R_squared
+Training-mean baseline,135,34,391.1711,-0.1598
+Linear Regression,135,34,16.5170,0.9972
+August unchanged baseline,135,34,15.6445,0.9974

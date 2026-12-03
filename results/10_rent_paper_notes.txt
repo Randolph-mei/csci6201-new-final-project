@@ -1,0 +1,21 @@
+DMV RENTAL MARKET ANALYSIS: RESULTS NOTES
+Dataset: Zillow ZORI; 169 DMV ZIPs with August and September 2026 rent.
+Task: predict September rent from August rent (regression).
+Split: 80% train / 20% test across ZIP codes; random_state=42.
+Train/test counts: 135/34.
+Training-mean baseline: predict the mean September rent from TRAINING ZIPs for every test ZIP.
+Linear Regression: learn the relationship between August and September rent from training ZIPs.
+August unchanged baseline: use each test ZIP's August rent directly; no fitting required.
+CSV train_samples records the common split size, including for the baseline that needs no fitting.
+Training-mean baseline: test MAE=$391.1711; test R-squared=-0.1598
+Linear Regression: test MAE=$16.5170; test R-squared=0.9972
+August unchanged baseline: test MAE=$15.6445; test R-squared=0.9974
+August unchanged lowers MAE by $0.87 versus Linear Regression on this split.
+MAE: average absolute prediction error in dollars; smaller is better.
+R-squared: fit relative to a test-set mean reference; 1 is perfect, and negative values are possible.
+Figure: points near the diagonal have smaller errors; points above it indicate overprediction.
+Results table: results/10_rent_paper_metrics.csv
+Figure: figures/10_rent_actual_vs_predicted.png
+Limitations: one random ZIP split and one pair of months; this does not test later-month forecasts.
+Next steps: investigate large errors and repeat the comparison on later months.
+ZORI represents typical ZIP-level rents, not apartment listings or availability.

@@ -1,112 +1,122 @@
 # DMV Rental Market Analysis
 
-### CSCI 6201 - Software Fundamentals | Fall 2026
+CSCI 6201 - Software Fundamentals, Fall 2026
 
-A Python project analyzing rental prices in the Washington, D.C. metropolitan area (DMV).
+## Overview
 
-## Team Members
+We analyze typical rental prices across the Washington, D.C. metropolitan area to help students and workers compare ZIP areas before searching for apartments. The project combines rent summaries, an interactive map, and a simple regression experiment.
 
-| Student name | GitHub username | Contribution |
-| --- | --- | --- |
-| Lintao Mei | @Randolph-mei | Set up the repository and Python environment, ran the data exploration, created the plots, trained and evaluated the decision tree, and prepared the documentation with AI guidance. |
-| Admuthe, Harshvardhan | | Helped choose the project direction, took part in discussions, analyzed the plots, checked the code, and tested the model. |
+## Team
 
-## About This Project
+- Lintao Mei (@Randolph-mei): repository and environment setup, data exploration, visualizations, model implementation and evaluation, and documentation with AI assistance.
+- Harshvardhan Admuthe: project direction, discussions, plot interpretation, code review, and model testing.
 
-Finding affordable housing can be challenging for international students and people who are new to the DMV area.
+## Research questions
 
-This project aims to help students and workers better understand rental prices across Washington, D.C., Northern Virginia, and Maryland.
+1. How do typical rents vary across sampled DC, Virginia and Maryland ZIP codes?
+2. Where are lower- and higher-rent ZIP areas located?
+3. How well does August rent predict September rent for held-out ZIP codes, compared with simple baselines?
 
-Using real-world data from Zillow and the U.S. Census Bureau, the project analyzes rental prices by ZIP Code and visualizes the results through charts and an interactive map.
+## Data and preparation
 
-## Data Sources
+- [Zillow Research](https://www.zillow.com/research/data/): `data/Zip_zori_uc_sfrcondomfr_sm_month.csv`, Zillow Observed Rent Index (ZORI).
+- [U.S. Census Gazetteer](https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html): `data/2026_Gaz_zcta_national.txt`, representative coordinates for ZIP Code Tabulation Areas (ZCTAs).
+- The supplied Zillow file has 8,340 ZIP rows and 141 monthly columns, January 2015 through September 2026. Historical coverage contains missing values.
+- We select the Washington-Arlington-Alexandria metro and retain DC, VA and MD, excluding WV. September exploration includes 173 ZIPs; 172 match Census coordinates. ZIP 20526 has no matching coordinate.
+- Modeling drops rows missing August or September rent, leaving 169 ZIPs. Each sample is a ZIP, the single feature is August 2026 rent, and the target is September 2026 rent.
 
-**1. Zillow Rental Data**
+## Methods and libraries
 
-- Source: [Zillow Research](https://www.zillow.com/research/data/)
-- Dataset: Zillow Observed Rent Index (ZORI)
-- File: `Zip_zori_uc_sfrcondomfr_sm_month.csv`
-- Used to analyze monthly rental prices by ZIP Code.
+Python, pandas, Matplotlib, Folium and scikit-learn. `read_csv()` loads files, `dropna()` removes missing model values, and `merge()` matches geography. Loops and `sorted()` explore rents. Folium builds HTML with markers and popups. Linear Regression is a simple, interpretable baseline for a continuous target.
 
-**2. U.S. Census Bureau Data**
+Data comes from downloaded files, without Zillow or Census data API calls. Folium generates the HTML; Python's `http.server` serves it locally. OpenStreetMap tiles and external browser resources require internet.
 
-- Source: [Census Gazetteer Files](https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html)
-- File: `2026_Gaz_zcta_national.txt`
-- Used to obtain geographic coordinates for ZIP Code areas.
+## Run the project
 
-The current analysis uses rental data from September 2026.
-
-## Technologies Used
-
-- Python
-- Pandas
-- Matplotlib
-- Folium
-
-## Project Features
-
-**Figure 1: Rental Price Distribution**
-figures/01_rental_distribution.png
-
-![Figure 1: Rental Price Distribution](figures/01_rental_distribution.png)
-
-**Figure 2: Average Monthly Rent by State**
-
-![Figure 2: Average Monthly Rent by State](figures/02_average_rent_by_state.png)
-
-**Figure 3: Interactive Rental Map**
-
-[View Interactive Rental Map](figures/03_rental_map.html)
-- Scroll down if you cannot open it (Keep reading!!!)
-
-Markers are divided into three groups:
-
-- Green: Below $2,000
-- Orange: $2,000–$2,999
-- Red: $3,000 or higher
-
-Clicking a marker displays its ZIP Code, state, and estimated monthly rent.
-
-## How to Run
-
-**Install the required libraries**
+Open a terminal in the project root (the directory containing the Python scripts and `data`):
 
 ```bash
-pip install pandas matplotlib folium
+python -m pip install -r requirements.txt
+python 01_load_rent.py
+python 02_explore_rent.py
+python 03_visualize_rent.py
+python 04_predict_rent.py
+python 05_test_rent.py
+python 06_search_sort_rent.py
+python 07_review_rent.py
+python 08_evaluate_rent.py
+python 09_report_rent.py
+python 10_paper_results_rent.py
 ```
 
-**Open the interactive rental map**
+Run 08 before 09: 09 reads the CSV produced by 08. Run from the root because the earlier scripts use relative paths.
 
-Start a local HTTP server from the project root directory:
+To view the map, run from that same directory:
 
 ```bash
 python -m http.server 8000
 ```
 
-Open the following URL in your browser:
+Open [the local map](http://localhost:8000/figures/03_rental_map.html). Stop the server with Ctrl+C. GitHub's HTML file preview does not run the interactive map.
 
-http://localhost:8000/figures/03_rental_map.html
+## Script guide
 
-The map allows users to zoom in, explore different areas, and click markers to view rental information.
-
-**To stop the server:** Return to the terminal and press `Ctrl + C`.
-
-**Note:** Need Internet to Show the Figure 3 Background Map
-
-## Project Results
-
-The program currently generates three visualization files:
-
-| File | Description |
+| Step | Purpose |
 |---|---|
-| `01_rental_distribution.png` | Distribution of monthly rental prices |
-| `02_average_rent_by_state.png` | Average rent comparison |
-| `03_rental_map.html` | Interactive DMV rental map |
+| 01 | Load and inspect rental data |
+| 02 | Summarize rents and check geographic matches |
+| 03 | Generate distribution, regional comparison and interactive map |
+| 04 | Fit Linear Regression and report MAE and R-squared |
+| 05 | Run basic data and regression unit tests |
+| 06 | Search rents above a threshold and sort values |
+| 07 | Review individual held-out prediction errors |
+| 08 | Save test predictions and plot residuals |
+| 09 | Read Step 08 CSV and produce a progress report |
+| 10 | Compare baselines and prepare a metrics table, prediction plot and notes |
 
-All files are saved in the `figures` folder.
+## Findings
 
-## Limitations
+September 2026 mean rent index across the 173 sampled ZIPs is $2,437.56; 26 ZIPs exceed $3,000. These are unweighted ZIP averages, not statewide or population-weighted averages.
 
-The rental prices are based on Zillow's rental index rather than individual apartment listings.
+![Rental distribution](figures/01_rental_distribution.png)
+![Sampled ZIP average rent by state](figures/02_average_rent_by_state.png)
 
-Map markers represent geographic areas associated with ZIP codes, not individual rental properties.
+[Interactive map HTML](figures/03_rental_map.html): green below $2,000, orange $2,000 to below $3,000, red $3,000 or more.
+
+### Regression comparison
+
+All methods use the same 135 training and 34 testing ZIPs (`test_size=0.2`, `random_state=42`). The training-mean baseline uses only training targets. The August-unchanged method requires no fitting.
+
+| Method | Test MAE ($) | Test R-squared |
+|---|---:|---:|
+| Training-mean baseline | 391.1711 | -0.1598 |
+| Linear Regression | 16.5170 | 0.9972 |
+| August unchanged | 15.6445 | 0.9974 |
+
+MAE is average absolute error in dollars; smaller is better. R-squared measures fit relative to a test-set mean reference; it is not a percentage accuracy.
+
+Linear Regression improves substantially on the training-mean baseline, but August unchanged has a lower MAE by $0.87 on this split. High R-squared alone does not demonstrate improvement over a strong simple baseline.
+
+![Regression residuals](figures/08_rent_residuals.png)
+![Actual versus predicted rent](figures/10_rent_actual_vs_predicted.png)
+
+Residual means actual minus predicted: positive values indicate underprediction. In the actual-versus-predicted plot, points near the diagonal have smaller errors.
+
+## Saved evidence
+
+- `results/08_rent_predictions.csv`: ZIP, actual, predicted, residual and absolute error.
+- `results/09_rent_project_report.txt`: model progress report, not the complete final course report.
+- `results/10_rent_paper_metrics.csv`: comparison metrics.
+- `results/10_rent_paper_notes.txt`: interpretation and limitations.
+
+## Limitations and next steps
+
+ZORI describes typical ZIP-level rents, not available apartments. Census points do not locate individual properties. We do not measure commute times, safety or housing availability. The random ZIP split evaluates one August/September pair, not future-month forecasting. Historical missingness also limits long-term comparisons.
+
+The baseline comparison is complete. Next steps are to investigate high-error ZIPs and repeat evaluation on later months before claiming future forecasting ability.
+
+## AI assistance and references
+
+AI assisted with code drafting, explanations, debugging and documentation. Generated outputs were run and checked during development; team members remain responsible for understanding submitted work and accurately describing their contributions.
+
+The structure follows the instructor's [Diabetes Regression examples](https://github.com/xqu/csci6201-f26-examples/tree/main/diabetes_regression), adapted to rental data. The August-unchanged baseline is an additional comparison for this project.
